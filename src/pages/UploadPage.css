@@ -1,0 +1,235 @@
+.upload-page {
+  padding-top: var(--space-48);
+  padding-bottom: var(--space-32);
+  text-align: center;
+}
+
+.upload-page__header {
+  margin-bottom: var(--space-32);
+}
+
+.upload-page__title {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 6vw, 1.875rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-transform: capitalize;
+  margin: 0 0 var(--space-16);
+}
+
+.upload-page__title-accent {
+  color: var(--color-accent);
+  text-transform: lowercase;
+}
+
+.upload-page__subtitle {
+  font-family: var(--font-serif);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  margin: 0 auto;
+  max-width: 18rem;
+  color: var(--color-text);
+}
+
+.upload-page__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-24);
+  margin-bottom: var(--space-32);
+}
+
+.upload-page__dropzone {
+  position: relative;
+  width: min(100%, 260px);
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--color-dark-grey);
+  background: var(--color-light-grey);
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.3s ease;
+}
+
+.upload-page__dropzone--filled {
+  background: var(--color-white);
+}
+
+.upload-page__dropzone--analyzing {
+  border-color: var(--color-accent);
+  cursor: default;
+}
+
+.upload-page__dropzone--success {
+  border-color: var(--color-text);
+  cursor: default;
+}
+
+.upload-page__placeholder-icon {
+  color: var(--color-dark-grey);
+  opacity: 0.5;
+}
+
+.upload-page__preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.upload-page__input {
+  display: none;
+}
+
+/* Scanning animation */
+.upload-page__scan {
+  position: absolute;
+  inset: 0;
+  background: rgba(247, 244, 239, 0.35);
+  pointer-events: none;
+}
+
+.upload-page__scan-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--color-accent);
+  box-shadow: 0 0 12px rgba(201, 124, 116, 0.6);
+  animation: upload-scan 2s ease-in-out infinite;
+}
+
+@keyframes upload-scan {
+  0% {
+    top: 0;
+    opacity: 0.4;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    top: 100%;
+    opacity: 0.4;
+  }
+}
+
+.upload-page__success-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.25);
+  animation: upload-fade-in 0.4s ease;
+}
+
+.upload-page__check {
+  width: 3rem;
+  height: 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-white);
+  color: var(--color-accent);
+  font-family: var(--font-sans);
+  font-size: 1.5rem;
+  font-weight: 700;
+  border-radius: 50%;
+  animation: upload-pop 0.45s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes upload-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes upload-pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.upload-page__status {
+  width: 100%;
+  max-width: 260px;
+}
+
+.upload-page__status-text {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin: 0 0 var(--space-12);
+  color: var(--color-text);
+}
+
+.upload-page__status--success {
+  font-family: var(--font-serif);
+  font-size: 1.125rem;
+  font-style: italic;
+  color: var(--color-accent);
+  animation: upload-fade-in 0.4s ease;
+}
+
+.upload-page__progress {
+  height: 2px;
+  background: var(--color-light-grey);
+  overflow: hidden;
+}
+
+.upload-page__progress-bar {
+  height: 100%;
+  width: 0;
+  background: var(--color-accent);
+  animation: upload-progress 3s ease-in-out forwards;
+}
+
+@keyframes upload-progress {
+  0% {
+    width: 0;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
+.upload-page__footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-16);
+}
+
+.upload-page__btn {
+  font-family: var(--font-serif);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+}
+
+.upload-page__btn-icon {
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.upload-page__privacy {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 0.625rem;
+  line-height: 1.5;
+  color: var(--color-dark-grey);
+}
